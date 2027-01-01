@@ -1,44 +1,30 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KanbanLite — local-first task board</title>
-  <meta name="description" content="A tiny offline kanban board: drag cards between columns, move them with keyboard-accessible buttons, and keep everything in your browser.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<div class="page">
-  <header class="top">
-    <div>
-      <p class="eyebrow">local-first task board</p>
-      <h1>KanbanLite</h1>
-      <p class="lede">Drag cards between columns, or use the arrow buttons for keyboard control. No account, no backend — everything stays in this browser.</p>
-    </div>
-    <div class="top-actions">
-      <button id="add-column-btn" class="primary" type="button">Add column</button>
-      <button id="export-btn" class="ghost" type="button">Export JSON</button>
-      <label class="ghost file-label">Import JSON<input id="import-input" type="file" accept="application/json,.json" hidden></label>
-      <button id="reset-btn" class="ghost danger" type="button">Reset</button>
-    </div>
-  </header>
-
-  <main>
-    <section id="board" class="board" aria-label="Kanban board"></section>
-    <section id="empty" class="empty panel" hidden>
-      <h2>No columns yet</h2>
-      <p>Use <strong>Add column</strong> to create your first column, then add cards to it.</p>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <span id="stats"></span>
-    <span>Drag and drop, or arrow buttons: move card between columns. Edit / Delete on each card.</span>
-  </footer>
-</div>
-<p id="live" class="sr-only" aria-live="polite"></p>
-<script src="store.js"></script>
-<script src="app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KanbanLite — local-first task board</title>
+    <meta
+      name="description"
+      content="A tiny offline kanban board: drag cards between columns, move them with keyboard-accessible buttons, and keep everything in your browser."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      // Follow the OS color scheme (the theme tokens are defined for .dark).
+      (function () {
+        try {
+          var stored = localStorage.getItem("kanbanlite-theme");
+          var dark =
+            stored === "dark" ||
+            (stored === undefined &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (error) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

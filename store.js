@@ -1,13 +1,4 @@
-(function (root, factory) {
-  if (typeof module === "object" && module.exports) {
-    module.exports = factory();
-  } else {
-    root.KanbanStore = factory();
-  }
-})(typeof self !== "undefined" ? self : this, function () {
-  "use strict";
-
-  const VERSION = 1;
+const VERSION = 1;
   const MAX_COLUMN_TITLE = 30;
   const MAX_CARD_TITLE = 120;
   const UNSAFE_IDS = new Set(["__proto__", "constructor", "prototype"]);
@@ -253,23 +244,22 @@
     return { version: VERSION, columns: columns, cards: cards, order: order };
   }
 
-  return {
-    VERSION: VERSION,
-    MAX_COLUMN_TITLE: MAX_COLUMN_TITLE,
-    MAX_CARD_TITLE: MAX_CARD_TITLE,
-    newId: newId,
-    emptyBoard: emptyBoard,
-    defaultBoard: defaultBoard,
-    addColumn: addColumn,
-    renameColumn: renameColumn,
-    deleteColumn: deleteColumn,
-    addCard: addCard,
-    renameCard: renameCard,
-    deleteCard: deleteCard,
-    moveCard: moveCard,
-    moveCardBy: moveCardBy,
-    columnCards: columnCards,
-    exportBoard: exportBoard,
-    importBoard: importBoard
-  };
-});
+export {
+  VERSION,
+  MAX_COLUMN_TITLE,
+  MAX_CARD_TITLE,
+  newId,
+  emptyBoard,
+  defaultBoard,
+  addColumn,
+  renameColumn,
+  deleteColumn,
+  addCard,
+  renameCard,
+  deleteCard,
+  moveCard,
+  moveCardBy,
+  columnCards,
+  exportBoard,
+  importBoard
+};

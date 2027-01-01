@@ -1,6 +1,6 @@
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const S = require("./store.js");
+import test from "node:test";
+import assert from "node:assert/strict";
+import * as S from "./store.js";
 
 function seededBoard() {
   let state = S.emptyBoard();
