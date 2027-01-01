@@ -6,7 +6,7 @@ const STORAGE_KEY = "kanbanlite-board-v1";
 
 function loadInitial() {
   try {
-    const raw = window.localStorage.getItem(STATE_KEY);
+    const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) return S.importBoard(raw);
   } catch (error) {
     // Corrupt or unavailable storage: start from defaults.
@@ -29,7 +29,7 @@ export function useKanban() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STATE_KEY, S.exportBoard(state));
+      window.localStorage.setItem(STORAGE_KEY, S.exportBoard(state));
     } catch (error) {
       // Storage full or blocked: the app remains usable in memory.
     }
